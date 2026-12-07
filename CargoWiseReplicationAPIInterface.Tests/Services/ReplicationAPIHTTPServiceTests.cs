@@ -1,6 +1,4 @@
-﻿using CargoWiseReplicationAPIInterface.Services;
-
-namespace CargoWiseReplicationAPIInterface.Tests.Services
+﻿namespace CargoWiseReplicationAPIInterface.Tests.Services
 {
 	//[TestClass]
 	//public class ReplicationAPIHTTPServiceTests

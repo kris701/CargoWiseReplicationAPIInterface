@@ -9,6 +9,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 namespace CargoWiseReplicationAPIInterface
 {
@@ -17,6 +18,7 @@ namespace CargoWiseReplicationAPIInterface
 	/// </summary>
 	public class ReplicationAPI
 	{
+		private static Regex _cleaningRegex = new Regex(@"[^[[:print:]]]+", RegexOptions.Compiled | RegexOptions.Multiline);
 		private readonly IReplicationAPIService _api;
 		private readonly JsonSerializerOptions _options = new JsonSerializerOptions()
 		{
@@ -206,8 +208,19 @@ namespace CargoWiseReplicationAPIInterface
 					strValue3 = strValue3.Replace("\n", "\\n");
 					strValue3 = strValue3.Replace("\t", "\\t");
 					strValue3 = strValue3.Replace("\\", "\\\\");
-					return $"\"{strValue3}\"";
+					return $"\"{CleanValue(strValue3)}\"";
 			}
+		}
+
+		private string CleanValue(string value)
+		{
+			try
+			{
+				var tst = _cleaningRegex.Matches(value);
+				return _cleaningRegex.Replace(value, "LOOKATME");
+			}
+			catch (Exception) { }
+			return value;
 		}
 
 		private IList CreateList(Type myType)
