@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace CargoWiseReplicationAPIInterface
 {
@@ -18,7 +19,7 @@ namespace CargoWiseReplicationAPIInterface
 	/// </summary>
 	public class ReplicationAPI
 	{
-		private static Regex _cleaningRegex = new Regex(@"[^[[:print:]]]+", RegexOptions.Compiled | RegexOptions.Multiline);
+		private static Regex _cleaningRegex = new Regex(@"[^\x20-\x7E]+", RegexOptions.Compiled | RegexOptions.Multiline);
 		private readonly IReplicationAPIService _api;
 		private readonly JsonSerializerOptions _options = new JsonSerializerOptions()
 		{
@@ -216,8 +217,7 @@ namespace CargoWiseReplicationAPIInterface
 		{
 			try
 			{
-				var tst = _cleaningRegex.Matches(value);
-				return _cleaningRegex.Replace(value, "LOOKATME");
+				return _cleaningRegex.Replace(value, "_");
 			}
 			catch (Exception) { }
 			return value;

@@ -128,7 +128,7 @@
   {
     "XV_PK": "35db3c92-264f-4e4c-af26-7c7f42fe2874",
     "XV_Type": "STR",
-    "XV_Data": "PREPAID / Varekoden er: 2922498587 - Till\u00E6gskode: 89UA - Toldsatsen er: 42,80%",
+    "XV_Data": "PREPAID / Varekoden er: 2922498587 - Till_gskode: 89UA - Toldsatsen er: 42,80%",
     "XV_IsRuleEnabled": true,
     "XV_XR_Rule": null,
     "XV_ParentTableCode": "JS",
